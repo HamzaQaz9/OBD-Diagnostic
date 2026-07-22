@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OBD-II Dashboard</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+
+/* HEADER */
+
+.header{
+
+background:#111820;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+
+.header h1{
+
+margin:0;
+
+color:#00aaff;
+
+}
+
+
+
+.vehicle{
+
+text-align:right;
+
+color:#aaa;
+
+line-height:1.6;
+
+}
+
+
+
+/* MAIN */
+
+.container{
+
+padding:25px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:20px;
+
+}
+
+
+
+/* CARDS */
+
+.card{
+
+background:#151c25;
+
+padding:25px;
+
+border-radius:15px;
+
+text-align:center;
+
+box-shadow:0 0 15px #000;
+
+}
+
+
+
+.title{
+
+color:#aaa;
+
+font-size:18px;
+
+}
+
+
+
+/* VALUES */
+
+
+.value{
+
+font-size:45px;
+
+font-weight:bold;
+
+color:#00aaff;
+
+margin:15px;
+
+}
+
+
+.unit{
+
+color:#aaa;
+
+}
+
+
+
+
+
+/* GAUGES */
+
+
+.gauge{
+
+width:150px;
+
+height:150px;
+
+border-radius:50%;
+
+border:10px solid #008cff;
+
+margin:auto;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+}
+
+
+
+
+
+.good{
+
+color:#00ff88;
+
+}
+
+
+
+.warning{
+
+color:#ffaa00;
+
+}
+
+
+
+
+/* VEHICLE STATUS */
+
+
+.status{
+
+background:#10251c;
+
+padding:20px;
+
+border-radius:10px;
+
+text-align:center;
+
+font-size:20px;
+
+color:#00ff88;
+
+}
+
+
+
+/* BUTTONS */
+
+
+.buttons{
+
+padding:20px;
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+
+
+button:hover{
+
+background:#006dcc;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+
+<div class="header">
+
+
+<h1>
+
+OBD-II LIVE DASHBOARD
+
+</h1>
+
+
+
+
+<div class="vehicle">
+
+
+Ford Expedition Eddie Bauer<br>
+
+2003 | 4.6L V8 Triton<br>
+
+VIN: 1FMRU17WX3LA32903<br>
+
+ELM327 Connected ✓
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="container">
+
+
+
+
+
+<!-- SPEED -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Vehicle Speed
+
+</div>
+
+
+<div class="gauge">
+
+
+<div class="value" id="speed">
+
+0
+
+</div>
+
+
+<div class="unit">
+
+km/h
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- RPM -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Engine RPM
+
+</div>
+
+
+<div class="gauge">
+
+
+<div class="value" id="rpm">
+
+742
+
+</div>
+
+
+<div class="unit">
+
+RPM
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ENGINE TEMP -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Engine Coolant Temperature
+
+</div>
+
+
+
+<div class="value good" id="temp">
+
+92
+
+</div>
+
+
+
+<div class="unit">
+
+°C
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- TRANSMISSION -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Transmission Temperature
+
+</div>
+
+
+
+<div class="value" id="trans">
+
+78
+
+</div>
+
+
+<div class="unit">
+
+°C
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- BATTERY -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Battery Voltage
+
+</div>
+
+
+
+<div class="value good" id="battery">
+
+14.2
+
+</div>
+
+
+<div class="unit">
+
+Volts
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- FUEL -->
+
+
+<div class="card">
+
+
+<div class="title">
+
+Average Fuel Consumption
+
+</div>
+
+
+<div class="value" id="fuel">
+
+13.8
+
+</div>
+
+
+<div class="unit">
+
+L / 100km
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="status">
+
+
+✓ ECU Connected | Live Data Streaming
+
+
+</div>
+
+
+
+
+
+
+<div class="buttons">
+
+
+<button onclick="location.href='live-data.html'">
+
+Live Data
+
+</button>
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+Diagnostics
+
+</button>
+
+
+
+<button onclick="location.href='ecu-info.html'">
+
+ECU Information
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+
+function random(min,max){
+
+return Math.floor(
+Math.random()*(max-min)+min
+);
+
+}
+
+
+
+
+
+setInterval(()=>{
+
+
+
+document.getElementById("speed").innerHTML=
+
+random(0,120);
+
+
+
+
+
+document.getElementById("rpm").innerHTML=
+
+random(650,3500);
+
+
+
+
+
+document.getElementById("temp").innerHTML=
+
+random(85,105);
+
+
+
+
+
+document.getElementById("trans").innerHTML=
+
+random(65,95);
+
+
+
+
+
+document.getElementById("battery").innerHTML=
+
+(13.8 + Math.random()*0.7).toFixed(2);
+
+
+
+
+
+document.getElementById("fuel").innerHTML=
+
+(12 + Math.random()*4).toFixed(1);
+
+
+
+
+
+},1500);
+
+
+
+</script>
+
+
+
+
+</body>
+
+
+</html>

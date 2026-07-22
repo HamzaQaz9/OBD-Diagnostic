@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OBD-II Diagnostics</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+
+.header{
+
+background:#111820;
+padding:20px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+
+.header h1{
+
+color:#00aaff;
+
+}
+
+
+
+.vehicle{
+
+color:#aaa;
+text-align:right;
+
+}
+
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.modules{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:20px;
+
+}
+
+
+
+.card{
+
+background:#151c25;
+
+padding:25px;
+
+border-radius:15px;
+
+text-align:center;
+
+transition:0.3s;
+
+cursor:pointer;
+
+}
+
+
+
+.card:hover{
+
+background:#202832;
+
+transform:translateY(-5px);
+
+}
+
+
+
+.icon{
+
+font-size:45px;
+
+}
+
+
+
+.card h2{
+
+color:#00aaff;
+
+}
+
+
+
+.card p{
+
+color:#aaa;
+
+}
+
+
+
+
+
+#scan{
+
+display:none;
+
+background:#151c25;
+
+margin-top:30px;
+
+padding:25px;
+
+border-radius:15px;
+
+}
+
+
+
+.progress{
+
+height:20px;
+
+background:#222;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+
+
+.bar{
+
+height:100%;
+
+width:0%;
+
+background:#008cff;
+
+}
+
+
+
+.result{
+
+display:none;
+
+margin-top:20px;
+
+background:#10251c;
+
+padding:20px;
+
+border-radius:10px;
+
+}
+
+
+
+.error{
+
+color:#ff5555;
+
+font-size:25px;
+
+}
+
+
+
+.good{
+
+color:#00ff88;
+
+font-size:25px;
+
+}
+
+
+
+
+button{
+
+margin-top:25px;
+
+padding:15px 30px;
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+border-radius:10px;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#006dcc;
+
+}
+
+
+
+a{
+
+text-decoration:none;
+
+color:white;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+<div class="header">
+
+
+<h1>
+OBD-II DIAGNOSTIC TOOL
+</h1>
+
+
+
+<div class="vehicle">
+
+Ford Expedition Eddie Bauer<br>
+
+2003 | 4.6L V8 Triton<br>
+
+VIN: 1FMRU17WX3LA32903
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="container">
+
+
+<h2>
+Select Control Module
+</h2>
+
+
+
+
+
+<div class="modules">
+
+
+
+
+
+<!-- ENGINE -->
+
+<div class="card" onclick="scanModule('Engine')">
+
+
+<div class="icon">
+⚙️
+</div>
+
+
+<h2>
+Engine PCM
+</h2>
+
+
+<p>
+ECU Engine Diagnostics
+</p>
+
+
+</div>
+
+
+
+
+
+
+<!-- TRANSMISSION -->
+
+
+<a href="transmission.html">
+
+<div class="card">
+
+
+<div class="icon">
+🔧
+</div>
+
+
+<h2>
+Transmission
+</h2>
+
+
+<p>
+4R70W Automatic Transmission
+</p>
+
+
+</div>
+
+</a>
+
+
+
+
+
+
+<!-- ABS -->
+
+
+<a href="abs.html">
+
+
+<div class="card">
+
+
+<div class="icon">
+🛞
+</div>
+
+
+<h2>
+ABS System
+</h2>
+
+
+<p>
+Brake Control Module
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+
+
+
+
+<!-- AIRBAG -->
+
+
+<a href="airbag.html">
+
+
+<div class="card">
+
+
+<div class="icon">
+🛡️
+</div>
+
+
+<h2>
+Airbag SRS
+</h2>
+
+
+<p>
+Safety System
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+
+
+
+
+<!-- BCM -->
+
+
+<a href="bcm.html">
+
+
+<div class="card">
+
+
+<div class="icon">
+💡
+</div>
+
+
+<h2>
+BCM Module
+</h2>
+
+
+<p>
+Body Electronics
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+
+
+
+
+<!-- BATTERY -->
+
+
+<a href="battery.html">
+
+
+<div class="card">
+
+
+<div class="icon">
+🔋
+</div>
+
+
+<h2>
+Battery System
+</h2>
+
+
+<p>
+Charging & Starting Test
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- ENGINE SCAN RESULT -->
+
+
+<div id="scan">
+
+
+<h2 id="scanTitle">
+
+Scanning Engine Module...
+
+</h2>
+
+
+
+<div class="progress">
+
+
+<div class="bar" id="bar">
+
+</div>
+
+
+</div>
+
+
+
+<p id="status">
+
+Connecting to PCM...
+
+</p>
+
+
+
+
+
+<div class="result" id="result">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<button onclick="location.href='dashboard.html'">
+
+← Back To Dashboard
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+function scanModule(module){
+
+
+let scan=document.getElementById("scan");
+
+let bar=document.getElementById("bar");
+
+let status=document.getElementById("status");
+
+let result=document.getElementById("result");
+
+
+
+scan.style.display="block";
+
+result.style.display="none";
+
+bar.style.width="0%";
+
+
+
+let progress=0;
+
+
+
+let interval=setInterval(()=>{
+
+
+progress+=10;
+
+
+bar.style.width=progress+"%";
+
+
+status.innerHTML=
+"Reading ECU data... "+progress+"%";
+
+
+
+if(progress>=100){
+
+
+clearInterval(interval);
+
+
+showEngineResult();
+
+
+}
+
+
+
+},300);
+
+
+
+}
+
+
+
+
+
+function showEngineResult(){
+
+
+
+let result=document.getElementById("result");
+
+
+result.style.display="block";
+
+
+
+result.innerHTML=`
+
+<div class="error">
+
+2 Fault Codes Found
+
+</div>
+
+
+
+
+<br>
+
+
+
+
+<a href="p0401.html">
+
+
+<div class="card">
+
+
+<h2>
+
+P0401
+
+</h2>
+
+
+<p>
+
+EGR Flow Insufficient Detected
+
+</p>
+
+
+<p>
+
+Click for diagnosis
+
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+
+
+
+
+<a href="p0553.html">
+
+
+<div class="card">
+
+
+<h2>
+
+P0553
+
+</h2>
+
+
+<p>
+
+Power Steering Pressure Sensor High Input
+
+</p>
+
+
+<p>
+
+Click for diagnosis
+
+</p>
+
+
+</div>
+
+
+</a>
+
+
+
+`;
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+</body>
+
+
+</html>

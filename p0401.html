@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>P0401 Diagnostic</title>
+
+
+<style>
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+font-family:Arial, sans-serif;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+color:#00aaff;
+
+}
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:#151c25;
+
+padding:25px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+}
+
+
+
+.code{
+
+font-size:35px;
+
+color:#ff5555;
+
+font-weight:bold;
+
+}
+
+
+
+img{
+
+width:300px;
+
+max-width:100%;
+
+border-radius:15px;
+
+background:#222;
+
+}
+
+
+
+li{
+
+margin:10px;
+
+}
+
+
+
+button{
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+padding:15px 25px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h1>
+OBD-II Fault Diagnosis
+</h1>
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<div class="code">
+
+P0401
+
+</div>
+
+
+<h2>
+Exhaust Gas Recirculation (EGR) Flow Insufficient Detected
+</h2>
+
+
+
+<p>
+
+The ECU detected that the EGR system is not allowing enough exhaust gas flow back into the intake system.
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Affected Component
+</h2>
+
+
+<img src="images/egr.jpg" 
+alt="EGR Valve">
+
+
+<p>
+
+Component:
+<strong>EGR Valve</strong>
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Possible Causes
+</h2>
+
+
+<ul>
+
+<li>Carbon buildup inside EGR passages</li>
+
+<li>Stuck or damaged EGR valve</li>
+
+<li>Faulty DPFE pressure sensor</li>
+
+<li>Vacuum leak</li>
+
+<li>Blocked exhaust passage</li>
+
+<li>Electrical connection problem</li>
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Repair Suggestions
+</h2>
+
+
+<ul>
+
+<li>Inspect EGR vacuum lines</li>
+
+<li>Clean EGR valve and passages</li>
+
+<li>Test DPFE sensor voltage</li>
+
+<li>Replace EGR valve if defective</li>
+
+</ul>
+
+
+
+<h3>
+
+Difficulty:
+⭐⭐☆☆☆
+
+</h3>
+
+
+<h3>
+
+Severity:
+Medium
+
+</h3>
+
+
+</div>
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+← Back To Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

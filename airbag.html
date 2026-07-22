@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Airbag Diagnostic</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+color:#00aaff;
+
+}
+
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:#151c25;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+
+}
+
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+}
+
+
+
+.box{
+
+background:#202832;
+
+padding:20px;
+
+border-radius:10px;
+
+text-align:center;
+
+}
+
+
+
+.value{
+
+font-size:28px;
+color:#00ff88;
+
+}
+
+
+
+.warning{
+
+color:#ffaa00;
+
+font-size:24px;
+
+}
+
+
+
+.error{
+
+color:#ff5555;
+
+font-size:25px;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+SRS AIRBAG DIAGNOSTIC
+</h1>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+
+<h2>
+Vehicle Information
+</h2>
+
+
+<p>
+Ford Expedition Eddie Bauer
+</p>
+
+
+<p>
+Year: 2003
+</p>
+
+
+<p>
+VIN: 1FMRU17WX3LA32903
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Airbag System Status
+</h2>
+
+
+
+<div class="grid">
+
+
+
+<div class="box">
+
+Driver Airbag
+
+<div class="value">
+
+OK ✓
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Passenger Airbag
+
+<div class="value">
+
+OK ✓
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Side Airbags
+
+<div class="value">
+
+OK ✓
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Crash Sensors
+
+<div class="value">
+
+OK ✓
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+SRS Module Scan
+</h2>
+
+
+
+<div class="warning">
+
+1 Stored Fault
+
+</div>
+
+
+
+<br>
+
+
+<h3>
+
+B2290
+
+</h3>
+
+
+
+<p>
+
+Passenger Occupancy Sensor Fault
+
+</p>
+
+
+
+<h3>
+Description:
+</h3>
+
+
+<p>
+
+The SRS module detected an incorrect signal from the passenger seat occupancy sensor.
+
+</p>
+
+
+
+<h3>
+Possible Causes:
+</h3>
+
+
+<ul>
+
+<li>Faulty passenger seat sensor</li>
+
+<li>Loose connector under seat</li>
+
+<li>Damaged wiring</li>
+
+<li>Calibration required</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Repair Information
+</h2>
+
+
+<p>
+
+Recommended steps:
+
+</p>
+
+
+<ul>
+
+<li>Inspect passenger seat wiring</li>
+
+<li>Check connector pins</li>
+
+<li>Perform occupancy sensor calibration</li>
+
+<li>Replace sensor if defective</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+← Back To Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

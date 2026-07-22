@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ABS Diagnostic</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+color:#00aaff;
+
+}
+
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:#151c25;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+
+}
+
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+}
+
+
+
+.sensor{
+
+background:#202832;
+padding:20px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+
+.value{
+
+font-size:30px;
+color:#00ff88;
+
+}
+
+
+
+.error{
+
+color:#ff5555;
+font-size:25px;
+
+}
+
+
+
+.good{
+
+color:#00ff88;
+font-size:25px;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+ABS CONTROL MODULE
+</h1>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+
+<h2>
+Vehicle Information
+</h2>
+
+
+<p>
+Ford Expedition Eddie Bauer
+</p>
+
+
+<p>
+Year: 2003
+</p>
+
+
+<p>
+VIN:
+1FMRU17WX3LA32903
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Wheel Speed Sensors (Live Data)
+</h2>
+
+
+
+<div class="grid">
+
+
+
+<div class="sensor">
+
+Front Left
+
+<div class="value" id="fl">
+
+0 km/h
+
+</div>
+
+</div>
+
+
+
+
+<div class="sensor">
+
+Front Right
+
+<div class="value" id="fr">
+
+0 km/h
+
+</div>
+
+</div>
+
+
+
+
+<div class="sensor">
+
+Rear Left
+
+<div class="value" id="rl">
+
+0 km/h
+
+</div>
+
+</div>
+
+
+
+
+<div class="sensor">
+
+Rear Right
+
+<div class="value" id="rr">
+
+0 km/h
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+ABS Scan Result
+</h2>
+
+
+
+<div class="error">
+
+1 Fault Code Found
+
+</div>
+
+
+
+<br>
+
+
+<h3>
+
+C1234
+
+</h3>
+
+
+
+<p>
+
+Right Front Wheel Speed Sensor Circuit Failure
+
+</p>
+
+
+
+<h3>
+Possible Causes:
+</h3>
+
+
+<ul>
+
+<li>Damaged wheel speed sensor</li>
+
+<li>Broken wiring</li>
+
+<li>Dirty sensor ring</li>
+
+<li>Corroded connector</li>
+
+<li>ABS module communication issue</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+ABS System Status
+</h2>
+
+
+
+<div class="good">
+
+ABS Module Online ✓
+
+</div>
+
+
+
+<p>
+
+Brake pressure:
+Normal
+
+</p>
+
+
+<p>
+
+Pump motor:
+Normal
+
+</p>
+
+
+<p>
+
+Valve operation:
+Normal
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+← Back To Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+function speed(){
+
+return Math.floor(Math.random()*120);
+
+}
+
+
+
+setInterval(()=>{
+
+
+document.getElementById("fl").innerHTML=
+speed()+" km/h";
+
+
+document.getElementById("fr").innerHTML=
+speed()+" km/h";
+
+
+document.getElementById("rl").innerHTML=
+speed()+" km/h";
+
+
+document.getElementById("rr").innerHTML=
+speed()+" km/h";
+
+
+},1000);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

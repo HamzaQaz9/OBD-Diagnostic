@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BCM Diagnostic</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+color:#00aaff;
+
+}
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+.card{
+
+background:#151c25;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+
+}
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+}
+
+
+.box{
+
+background:#202832;
+padding:20px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+.value{
+
+font-size:25px;
+color:#00ff88;
+
+}
+
+
+.error{
+
+color:#ff5555;
+font-size:24px;
+
+}
+
+
+.good{
+
+color:#00ff88;
+font-size:24px;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+border:0;
+
+border-radius:10px;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+BODY CONTROL MODULE
+</h1>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+
+<h2>
+Vehicle Information
+</h2>
+
+
+<p>
+Ford Expedition Eddie Bauer
+</p>
+
+
+<p>
+Year: 2003
+</p>
+
+
+<p>
+VIN: 1FMRU17WX3LA32903
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+BCM Live Status
+</h2>
+
+
+
+<div class="grid">
+
+
+
+<div class="box">
+
+Driver Door
+
+<div class="value">
+
+Closed ✓
+
+</div>
+
+</div>
+
+
+
+<div class="box">
+
+Passenger Door
+
+<div class="value">
+
+Closed ✓
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Interior Lights
+
+<div class="value">
+
+OFF
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="box">
+
+Security System
+
+<div class="value">
+
+ARMED
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Power Windows
+
+<div class="value">
+
+Normal
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Central Locking
+
+<div class="value">
+
+Normal
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+BCM Scan Result
+</h2>
+
+
+<div class="error">
+
+1 Stored Fault
+
+</div>
+
+
+<br>
+
+
+<h3>
+
+B1602
+
+</h3>
+
+
+<p>
+
+Key Transponder Signal Fault
+
+</p>
+
+
+
+<h3>
+Possible Causes:
+</h3>
+
+
+<ul>
+
+<li>Weak key battery</li>
+
+<li>Damaged key transponder</li>
+
+<li>Ignition antenna issue</li>
+
+<li>Programming required</li>
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Module Communication</h2>
+
+
+<div class="good">
+
+BCM Online ✓
+
+</div>
+
+
+<br>
+
+
+<p>
+
+Communication Bus:
+
+CAN Network
+
+</p>
+
+
+<p>
+
+Module Voltage:
+
+12.6V
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+← Back To Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+</body>
+
+</html>

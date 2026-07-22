@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Battery Diagnostic</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+color:#00aaff;
+
+}
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+.card{
+
+background:#151c25;
+padding:25px;
+border-radius:15px;
+margin-bottom:20px;
+
+}
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+
+}
+
+
+
+.box{
+
+background:#202832;
+padding:20px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+
+.value{
+
+font-size:32px;
+color:#00ff88;
+
+}
+
+
+
+.good{
+
+color:#00ff88;
+font-size:25px;
+
+}
+
+
+.warning{
+
+color:#ffaa00;
+font-size:25px;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+border:0;
+
+border-radius:10px;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+BATTERY & CHARGING SYSTEM
+</h1>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+
+<h2>
+Vehicle Information
+</h2>
+
+
+<p>
+Ford Expedition Eddie Bauer
+</p>
+
+
+<p>
+Year: 2003
+</p>
+
+
+<p>
+VIN:
+1FMRU17WX3LA32903
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Battery Test Results
+</h2>
+
+
+<div class="grid">
+
+
+
+<div class="box">
+
+Resting Voltage
+
+<div class="value" id="voltage">
+
+12.6V
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Charging Voltage
+
+<div class="value" id="charging">
+
+14.2V
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Estimated CCA
+
+<div class="value">
+
+640
+
+</div>
+
+</div>
+
+
+
+
+<div class="box">
+
+Battery Health
+
+<div class="value">
+
+92%
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Charging System Test
+</h2>
+
+
+<div class="good">
+
+Alternator Output GOOD ✓
+
+</div>
+
+
+
+<br>
+
+
+<p>
+
+Alternator Voltage:
+
+14.2V
+
+</p>
+
+
+<p>
+
+Ripple Voltage:
+
+0.03V
+
+</p>
+
+
+<p>
+
+Charging Current:
+
+65A
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Starting System Test
+</h2>
+
+
+
+<div class="good">
+
+Starter System Normal ✓
+
+</div>
+
+
+
+<br>
+
+
+<p>
+
+Cranking Voltage:
+
+10.8V
+
+</p>
+
+
+<p>
+
+Estimated Starter Current:
+
+180A
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+← Back To Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+setInterval(()=>{
+
+
+let voltage=
+(12.4 + Math.random()*0.4).toFixed(2);
+
+
+let charging=
+(13.8 + Math.random()*0.8).toFixed(2);
+
+
+
+document.getElementById("voltage").innerHTML=
+voltage+"V";
+
+
+
+document.getElementById("charging").innerHTML=
+charging+"V";
+
+
+
+},2000);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

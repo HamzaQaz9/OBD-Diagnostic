@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OBD-II Live Data</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+.header{
+
+background:#111820;
+padding:20px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+h1{
+
+color:#00aaff;
+
+}
+
+
+.info{
+
+color:#aaa;
+text-align:right;
+
+}
+
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+background:#151c25;
+
+border-radius:10px;
+
+overflow:hidden;
+
+}
+
+
+
+th{
+
+background:#008cff;
+
+padding:15px;
+
+text-align:left;
+
+}
+
+
+
+td{
+
+padding:14px;
+
+border-bottom:1px solid #303844;
+
+}
+
+
+
+.value{
+
+color:#00ff88;
+
+font-weight:bold;
+
+}
+
+
+
+button{
+
+margin-top:25px;
+
+padding:15px 30px;
+
+background:#008cff;
+
+border:0;
+
+border-radius:10px;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+background:#006dcc;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="header">
+
+
+<h1>
+LIVE ECU DATA
+</h1>
+
+
+<div class="info">
+
+Ford Expedition Eddie Bauer<br>
+
+VIN: 1FMRU17WX3LA32903
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Parameter
+</th>
+
+<th>
+Value
+</th>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+Engine RPM
+</td>
+
+<td class="value" id="rpm">
+742 RPM
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Vehicle Speed
+</td>
+
+<td class="value" id="speed">
+0 km/h
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+Engine Coolant Temperature
+</td>
+
+<td class="value" id="coolant">
+92 °C
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Intake Air Temperature
+</td>
+
+<td class="value" id="iat">
+34 °C
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Mass Air Flow Sensor
+</td>
+
+<td class="value" id="maf">
+4.8 g/s
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Manifold Absolute Pressure
+</td>
+
+<td class="value" id="map">
+32 kPa
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Throttle Position
+</td>
+
+<td class="value" id="throttle">
+13 %
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Fuel Trim Bank 1
+</td>
+
+<td class="value" id="fuel1">
++2.3 %
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Fuel Trim Bank 2
+</td>
+
+<td class="value" id="fuel2">
++1.8 %
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Oxygen Sensor Bank 1 Sensor 1
+</td>
+
+<td class="value" id="o2">
+0.72 V
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Ignition Timing Advance
+</td>
+
+<td class="value" id="timing">
+14 °
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+Battery Voltage
+</td>
+
+<td class="value" id="voltage">
+14.2 V
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+Fuel Pressure
+</td>
+
+<td class="value">
+42 PSI
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>
+Transmission Gear
+</td>
+
+<td class="value" id="gear">
+D
+</td>
+
+</tr>
+
+
+
+
+</table>
+
+
+
+<button onclick="location.href='dashboard.html'">
+
+← Back To Dashboard
+
+</button>
+
+
+
+<button onclick="location.href='diagnostics.html'">
+
+Open Diagnostics
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+function random(min,max){
+
+return Math.floor(
+Math.random()*(max-min)+min
+);
+
+}
+
+
+
+
+setInterval(function(){
+
+
+
+document.getElementById("rpm").innerHTML =
+random(650,3000)+" RPM";
+
+
+
+document.getElementById("speed").innerHTML =
+random(0,120)+" km/h";
+
+
+
+document.getElementById("coolant").innerHTML =
+random(85,105)+" °C";
+
+
+
+document.getElementById("iat").innerHTML =
+random(25,50)+" °C";
+
+
+
+document.getElementById("maf").innerHTML =
+(random(40,90)/10).toFixed(1)+" g/s";
+
+
+
+document.getElementById("map").innerHTML =
+random(25,50)+" kPa";
+
+
+
+document.getElementById("throttle").innerHTML =
+random(5,80)+" %";
+
+
+
+document.getElementById("fuel1").innerHTML =
+"+"+random(0,5)+" %";
+
+
+
+document.getElementById("fuel2").innerHTML =
+"+"+random(0,5)+" %";
+
+
+
+document.getElementById("o2").innerHTML =
+(0.5+Math.random()*0.4).toFixed(2)+" V";
+
+
+
+document.getElementById("timing").innerHTML =
+random(10,25)+" °";
+
+
+
+document.getElementById("voltage").innerHTML =
+(13.8+Math.random()*0.6).toFixed(2)+" V";
+
+
+
+},1000);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

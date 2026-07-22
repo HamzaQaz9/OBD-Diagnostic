@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ECU Information</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#080c12;
+color:white;
+
+}
+
+
+
+.header{
+
+background:#111820;
+padding:20px;
+
+color:#00aaff;
+
+}
+
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:#151c25;
+
+padding:25px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+}
+
+
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+
+
+td{
+
+padding:15px;
+
+border-bottom:1px solid #303844;
+
+}
+
+
+
+.name{
+
+color:#aaa;
+
+}
+
+
+
+.value{
+
+color:#00ff88;
+
+font-weight:bold;
+
+}
+
+
+
+
+.status{
+
+background:#10251c;
+
+padding:20px;
+
+border-radius:10px;
+
+color:#00ff88;
+
+font-size:22px;
+
+}
+
+
+
+button{
+
+padding:15px 25px;
+
+background:#008cff;
+
+color:white;
+
+border:0;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+ECU INFORMATION
+</h1>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Vehicle Identification
+</h2>
+
+
+
+<table>
+
+
+
+<tr>
+
+<td class="name">
+
+VIN
+
+</td>
+
+<td class="value">
+
+1FMRU17WX3LA32903
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Manufacturer
+
+</td>
+
+<td class="value">
+
+Ford Motor Company
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Model
+
+</td>
+
+<td class="value">
+
+Expedition Eddie Bauer
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Year
+
+</td>
+
+<td class="value">
+
+2003
+
+</td>
+
+</tr>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+PCM Information
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<td class="name">
+
+Module
+
+</td>
+
+
+<td class="value">
+
+Ford PCM
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+PCM Part Number
+
+</td>
+
+
+<td class="value">
+
+3L3A-12A650-DB
+
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td class="name">
+
+Calibration ID
+
+</td>
+
+
+<td class="value">
+
+3L3A-CA
+
+</td>
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td class="name">
+
+Strategy Code
+
+</td>
+
+
+<td class="value">
+
+3L3A
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Software Version
+
+</td>
+
+
+<td class="value">
+
+V2.7.14
+
+</td>
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Engine Information
+</h2>
+
+
+<table>
+
+
+<tr>
+
+<td class="name">
+
+Engine
+
+</td>
+
+
+<td class="value">
+
+4.6L V8 Triton
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<td class="name">
+
+Configuration
+
+</td>
+
+
+<td class="value">
+
+SOHC 16 Valve
+
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<td class="name">
+
+Fuel System
+
+</td>
+
+
+<td class="value">
+
+Sequential Fuel Injection
+
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+OBD Standard
+
+</td>
+
+
+<td class="value">
+
+OBD-II
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Transmission Information
+</h2>
+
+
+<table>
+
+
+<tr>
+
+<td class="name">
+
+Transmission
+
+</td>
+
+
+<td class="value">
+
+4R70W Automatic
+
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Control
+
+</td>
+
+
+<td class="value">
+
+PCM Controlled
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>
+Communication Information
+</h2>
+
+
+<table>
+
+
+
+<tr>
+
+<td class="name">
+
+Protocol
+
+</td>
+
+
+<td class="value">
+
+SAE J1850 PWM
+
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Connection
+
+</td>
+
+
+<td class="value">
+
+ELM327 v1.5
+
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td class="name">
+
+Network
+
+</td>
+
+
+<td class="value">
+
+CAN / SCP Bus
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="status">
+
+✓ ECU Communication Successful
+
+</div>
+
+
+
+
+
+<br>
+
+
+
+<button onclick="location.href='dashboard.html'">
+
+← Back To Dashboard
+
+</button>
+
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
